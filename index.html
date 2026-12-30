@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid Studio</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Full-Screen Start Overlay -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-backdrop"></div>
+
+    <div class="start-center">
+      <div class="start-logo">
+        <span class="brand-grid brand-grid-lg" id="startGridLogo" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <h1 class="start-fade-text">Grid Studio</h1>
+      </div>
+      <p class="press-prompt start-fade-text">PRESS ANY KEY OR CLICK TO START</p>
+    </div>
+
+    <div class="white-flash" id="whiteFlash"></div>
+  </div>
+
+  <!-- Minimal Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/index.html" class="brand">
+        <span class="brand-grid" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>Grid Studio</span>
+      </a>
+
+      <nav class="nav-links">
+        <button type="button" class="nav-tab active" data-view="home">Home</button>
+        <button type="button" class="nav-tab" data-view="games">Games</button>
+        <button type="button" class="nav-tab" data-view="me">Me</button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn btn-neutral btn-icon" id="musicToggleBtn" title="Toggle Sound">♪</button>
+      <button class="btn btn-neutral btn-icon" id="themeToggleBtn" title="Toggle Theme">☀</button>
+      <button class="btn btn-primary" id="openUploadBtn">+ Upload</button>
+      <button class="btn btn-neutral" id="openAuthBtn">Log In</button>
+    </div>
+  </header>
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Clean Hero Banner (Home Tab Only) -->
+    <section class="hero-card" id="homeHero">
+      <div class="hero-content">
+        <h1>Build anywhere. Play in your browser.</h1>
+        <p>
+          Publish and play games made in Simply Studio, Scratch, or HTML5—free under 100MB, with zero royalties.
+        </p>
+      </div>
+      <div class="hero-art">
+        <div class="art-slot">
+          <span>Custom Banner Art</span>
+          <small>480 × 270</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Friends Live Strip (Home Tab Only) -->
+    <section class="home-friends-bar" id="homeFriendsBar" style="display: none;">
+      <div class="home-friends-header">
+        <h3>Friends</h3>
+        <button type="button" class="nav-tab" id="jumpToFriendsBtn">+ Manage</button>
+      </div>
+      <div class="home-friends-row" id="homeFriendsRow"></div>
+    </section>
+
+
+    <!-- Games Section (Home & Games Tabs) -->
+    <section id="gamesSection">
+      <div class="section-header">
+        <h2 id="gamesHeading">Games</h2>
+        <div class="section-controls">
+        <input
+        type="search"
+        id="gameSearchInput"
+        name="grid-game-search"
+        class="text-input search-input"
+        placeholder="Search games or creators..."
+        autocomplete="off"
+        spellcheck="false"
+        readonly
+        />
+          <select id="gameSortSelect" class="text-input sort-select" aria-label="Sort games">
+            <option value="discovery">Fair Discovery</option>
+            <option value="newest">Newest</option>
+            <option value="popular">Most Played</option>
+            <option value="az">A – Z</option>
+          </select>
+          <div class="filter-bar">
+            <button class="filter-chip active" data-engine="all">All</button>
+            <button class="filter-chip" data-engine="simply">Simply Studio</button>
+            <button class="filter-chip" data-engine="scratch">Scratch</button>
+            <button class="filter-chip" data-engine="html">HTML5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <!-- Me Section -->
+    <section id="meSection" style="display: none;">
+      <div class="profile-shell">
+        <div class="profile-banner banner-grid" id="profileBanner"></div>
+
+        <div class="profile-body">
+          <div class="avatar-box avatar-lg" id="profileAvatar">GS</div>
+
+          <div class="profile-details">
+            <h2 id="profileDisplayName">@GridFounder</h2>
+            <p class="profile-bio" id="profileBioText">Building games and tools on Grid Studio.</p>
+          </div>
+
+          <div class="profile-links">
+            <button type="button" class="btn btn-primary" id="openVerifyModalBtn">✓ Get Verified</button>
+            <button type="button" class="btn btn-neutral" id="openEditProfileBtn">Edit Profile</button>
+            <a href="https://netlify.app" target="_blank" class="btn btn-neutral">Simply Studio ↗</a>
+            <button type="button" class="btn btn-neutral" id="logoutBtn" style="display: none;">Log Out</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>My Builds (<span id="myBuildsCount">0</span>)</h2>
+      </div>
+      <div class="game-grid" id="myGamesGrid"></div>
+            <!-- Friends & Live Activity (Me Tab) -->
+      <div id="friendsSection" style="margin-top: 32px;">
+        <div class="section-header">
+          <h2>Friends (<span id="friendsCount">0</span>)</h2>
+          <div class="card-actions">
+            <input
+              type="text"
+              id="addFriendInput"
+              class="text-input search-input"
+              placeholder="Add friend by @username..."
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-primary btn-sm" id="sendFriendReqBtn">+ Add</button>
+          </div>
+        </div>
+        <div class="report-list" id="friendsList"></div>
+      </div>
+            <!-- Admin Moderator Queue (Only visible to @zappyrock / admins) -->
+      <div id="adminModSection" style="display: none; margin-top: 32px;">
+        <div class="section-header">
+          <h2>Admin Moderator Queue (<span id="openReportsCount">0</span>)</h2>
+        </div>
+        <div class="report-list" id="adminReportsList"></div>
+      </div>
+
+    </section>
+
+  </main>
+  <!-- 1. Upload Game Modal -->
+  <dialog class="modal-box" id="uploadModal">
+    <div class="modal-header">
+      <h2>Upload Game</h2>
+      <button class="btn btn-neutral btn-icon" id="closeModalBtn" type="button">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" data-mode="chunked">File (&lt;100MB)</button>
+        <button type="button" class="mode-tab" data-mode="external">External Link</button>
+      </div>
+
+      <div>
+        <label class="field-label">Title</label>
+        <input type="text" id="inputTitle" class="text-input" placeholder="Game name" />
+      </div>
+
+      <div>
+        <label class="field-label">Genre</label>
+        <select id="inputGenre" class="text-input">
+          <option value="Action">Action</option>
+          <option value="Platformer">Platformer</option>
+          <option value="Sandbox">Sandbox</option>
+          <option value="Puzzle">Puzzle</option>
+          <option value="Arcade">Arcade</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+            <div>
+        <label class="field-label">Sub-Genre (Optional)</label>
+        <input
+          type="text"
+          id="inputSubGenre"
+          class="text-input"
+          maxlength="32"
+          placeholder="e.g., Obby, Top-Down, Tycoon, 2D..."
+        />
+      </div>
+
+      <div>
+        <label class="field-label">Description</label>
+        <textarea id="inputDescription" class="text-input" rows="3" placeholder="Controls, how to play, or credits..."></textarea>
+      </div>
+
+      <div>
+        <label class="field-label">Cover Thumbnail (Optional • Auto-480×270 WebP)</label>
+        <input type="file" id="inputThumb" class="file-input" accept="image/*" />
+        <img id="thumbPreview" class="thumb-preview" alt="Thumbnail preview" style="display: none;" />
+      </div>
+
+      <div id="chunkedFields">
+        <label class="field-label">Build File (.html, .sb3)</label>
+        <input type="file" id="inputFile" class="file-input" accept=".html,.htm,.sb3" />
+      </div>
+
+      <div id="externalFields" style="display: none;">
+        <label class="field-label">Game URL</label>
+        <input type="url" id="inputUrl" class="text-input" placeholder="https://..." />
+
+        <label class="field-label" style="margin-top: 10px;">Engine</label>
+        <select id="inputEngine" class="text-input">
+          <option value="simply">Simply Studio</option>
+          <option value="html">HTML5</option>
+          <option value="scratch">Scratch</option>
+        </select>
+      </div>
+
+      <div class="scan-banner" id="scanBanner" style="display: none;"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="publishBtn">Publish</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Edit Profile Modal -->
+  <dialog class="modal-box" id="editProfileModal">
+    <div class="modal-header">
+      <h2>Customize Profile</h2>
+      <button class="btn btn-neutral btn-icon" id="closeProfileModalBtn" type="button">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div>
+        <label class="field-label">Username</label>
+        <input type="text" id="editUsername" class="text-input" maxlength="24" placeholder="GridFounder" />
+      </div>
+
+      <div>
+        <label class="field-label">Bio</label>
+        <textarea id="editBio" class="text-input" rows="2" maxlength="140" placeholder="Tell players what you make..."></textarea>
+      </div>
+
+      <div>
+        <label class="field-label">Banner Style</label>
+        <select id="editBannerStyle" class="text-input">
+          <option value="grid">Cyber Grid</option>
+          <option value="gradient">Accent Glow</option>
+          <option value="solid">Clean Solid</option>
+        </select>
+      </div>
+
+      <div class="avatar-picker-row">
+        <div>
+          <label class="field-label">Avatar Color</label>
+          <div class="color-swatches" id="colorSwatches">
+            <button type="button" class="swatch" data-color="#9333ea" style="background: #9333ea;"></button>
+            <button type="button" class="swatch" data-color="#16a34a" style="background: #16a34a;"></button>
+            <button type="button" class="swatch" data-color="#2563eb" style="background: #2563eb;"></button>
+            <button type="button" class="swatch" data-color="#e11d48" style="background: #e11d48;"></button>
+            <button type="button" class="swatch" data-color="#ea580c" style="background: #ea580c;"></button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Badge Text / Emoji</label>
+          <input type="text" id="editEmoji" class="text-input" maxlength="3" placeholder="GS" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Or Upload Custom Avatar Image (Auto-WebP)</label>
+        <div class="avatar-upload-row">
+          <input type="file" id="editAvatarFile" class="file-input" accept="image/*" />
+          <button type="button" class="btn btn-neutral btn-sm" id="clearAvatarImgBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Log In / Sign Up Modal (Form built by main.ts) -->
+  <dialog class="modal-box" id="authModal">
+    <div class="modal-header">
+      <h2 id="authModalTitle">Log In to Grid Studio</h2>
+      <button class="btn btn-neutral btn-icon" id="closeAuthModalBtn" type="button">✕</button>
+    </div>
+    <div class="modal-body"></div>
+  </dialog>
+    <!-- 4. Creator Verification Modal -->
+  <dialog class="modal-box" id="verifyModal">
+    <div class="modal-header">
+      <h2>Creator Quality Verification</h2>
+      <button class="btn btn-neutral btn-icon" id="closeVerifyModalBtn" type="button">✕</button>
+    </div>
+    <div class="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

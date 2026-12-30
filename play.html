@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play – Grid Studio</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/index.html" class="brand">
+        <span class="brand-grid" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>Grid Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" class="nav-tab">← Back to Storefront</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn btn-neutral btn-icon" id="themeToggleBtn" title="Toggle Theme">☀</button>
+    </div>
+  </header>
+
+  <!-- Theater Container -->
+  <main class="container">
+    <section class="theater-shell">
+      <div class="viewport-frame" id="viewportFrame">
+        <div class="viewport-overlay" id="statusOverlay">
+          <span id="statusText">Ready to launch build...</span>
+        </div>
+        <iframe
+          id="gameIframe"
+          sandbox="allow-scripts allow-pointer-lock allow-forms"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Theater Control Bar -->
+      <div class="theater-bar">
+        <div class="game-meta">
+          <div class="meta-tags">
+            <span class="meta-tag" id="engineBadge">HTML5</span>
+            <span class="meta-tag" id="genreBadge">Action</span>
+            <span class="meta-tag" id="playsBadge">0 plays</span>
+          </div>
+
+          <h1 id="gameTitle">Untitled Build</h1>
+          <p class="creator-line">by <strong id="gameCreator">@Creator</strong></p>
+        </div>
+
+        <div class="theater-actions">
+          <button class="btn btn-primary" id="greenFlagBtn" style="display: none;">⚑ Green Flag</button>
+          <button class="btn btn-neutral" id="reloadBtn">↻ Restart</button>
+          <button class="btn btn-primary" id="fullscreenBtn">⛶ Fullscreen</button>
+          <button class="btn btn-neutral" id="openReportBtn" title="Report Game">⚑ Report</button>
+        </div>
+      </div>
+
+      <!-- Description Section -->
+      <div class="theater-description">
+        <h3>About this game</h3>
+        <p id="gameDescription">No description provided.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Report Game Modal -->
+  <dialog class="modal-box" id="reportModal">
+    <div class="modal-header">
+      <h2>Report Build</h2>
+      <button class="btn btn-neutral btn-icon" id="closeReportBtn" type="button">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div>
+        <label class="field-label">Reason</label>
+        <select id="reportReason" class="text-input">
+          <option value="stolen">Stolen / Re-uploaded Scratch or Indie Project</option>
+          <option value="broken">Broken Build / Won't Load</option>
+          <option value="inappropriate">Inappropriate Content</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field-label">Details or Original Project Link</label>
+        <textarea id="reportDetails" class="text-input" rows="3" placeholder="Paste original Scratch URL or explain the issue..."></textarea>
+      </div>
+
+      <div class="scan-banner scan-ok" id="reportStatus" style="display: none;"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="submitReportBtn">Submit Report</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/play.ts"></script>
+</body>
+</html>

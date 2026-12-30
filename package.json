@@ -1,0 +1,20 @@
+{
+  "name": "grid-studio",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@turbowarp/packager": "^3.14.0",
+    "@turbowarp/scratch-storage": "^3.0.0",
+    "@turbowarp/scratch-svg-renderer": "^2.0.1",
+    "scratch-render": "^2.2.84",
+    "scratch-vm": "^5.0.300"
+  }
+}
