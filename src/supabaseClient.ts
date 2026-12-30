@@ -1,11 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 import type { EngineType, GameStatus, GenreType, HostingMode } from './types';
 
-const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string) || '';
+const rawUrl =
+  (import.meta.env.VITE_SUPABASE_URL as string) ||
+  'https://xieixkaxaehkhzqaanyk.supabase.co';
 const supabaseUrl = rawUrl.replace(/\/+$/, '');
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string) || '';
+const supabaseAnonKey =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string) ||
+  'sb_publishable_CgJC5Eo-QEVYAdsPVZUWhA_6PdlTEdb';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
 
 export interface CloudGameEntry {
   id: string;
